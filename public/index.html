@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <title>Hello API</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+      }
+      .container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        text-align: center;
+      }
+      input {
+        padding: 8px;
+        margin-right: 10px;
+      }
+      button {
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      #resp {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Say Hello 👋</h2>
+      <input id="name" type="text" placeholder="İsmini yaz" />
+      <button id="btn">Gönder</button>
+      <p id="resp"></p>
+    </div>
+
+    <script>
+      document.getElementById("btn").addEventListener("click", async () => {
+        const name = document.getElementById("name").value;
+        const res = await fetch(`/hello?name=${encodeURIComponent(name)}`);
+        const text = await res.text();
+        document.getElementById("resp").innerText = text;
+      });
+    </script>
+  </body>
+</html>
